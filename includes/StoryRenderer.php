@@ -135,8 +135,13 @@ class StoryRenderer {
 		return $data;
 	}
 
+	/**
+	 * @param array<string,File> $files
+	 * @param string $filename
+	 * @param int $size
+	 * @return string
+	 */
 	private function getUrl( array $files, string $filename, int $size ): string {
-		/** @var File $file */
 		$file = $files[ strtr( $filename, ' ', '_' ) ] ?? false;
 		if ( !$file ) {
 			return '';
@@ -145,12 +150,11 @@ class StoryRenderer {
 	}
 
 	/**
-	 * @param array $files
+	 * @param array<string,File> $files
 	 * @param string $filename
 	 * @return array Data structure with attribution information such author or license
 	 */
 	private function getAttribution( array $files, string $filename ): array {
-		/** @var File $file */
 		$file = $files[ strtr( $filename, ' ', '_' ) ] ?? false;
 		if ( !$file ) {
 			return [
@@ -236,7 +240,7 @@ class StoryRenderer {
 	}
 
 	/**
-	 * @param array $license
+	 * @param string[] $license
 	 * @return string html of the given license data
 	 */
 	private function getLicensesHtmlString( array $license ): string {
