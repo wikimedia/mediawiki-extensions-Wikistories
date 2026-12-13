@@ -6,6 +6,7 @@ use MediaWiki\Config\Config;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\DomainEvent\DomainEventIngress;
 use MediaWiki\Extension\Wikistories\Hooks\RecentChangesPropagationHooks;
+use MediaWiki\Logging\LogEntryBase;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\DeletePageFactory;
 use MediaWiki\Page\Event\PageDeletedEvent;
@@ -254,7 +255,7 @@ class StoriesEventIngress
 			'rc_logid' => 0,
 			'rc_log_type' => null,
 			'rc_log_action' => '',
-			'rc_params' => serialize( [
+			'rc_params' => LogEntryBase::makeParamBlob( [
 				'story_title' => $revisionRecord->getPage()->getDBkey(),
 				'story_id' => $revisionRecord->getPage()->getId(),
 			] )
