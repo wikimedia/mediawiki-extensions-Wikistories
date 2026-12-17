@@ -185,7 +185,6 @@ module.exports = {
 					this.overlay = false;
 					this.savingInProgress = false;
 					// The messages are documented in store/story.js checkWarningStatus()
-					// eslint-disable-next-line mediawiki/msg-doc
 					this.error = this.$i18n( validity.message ).text();
 					return;
 				}

@@ -11,7 +11,6 @@ const store = require( './store/index.js' );
 const initStoryViewer = function ( stories, storyId, allowEdit, allowClose ) {
 	const storyViewerContainerClassName = 'ext-wikistories-viewer';
 	// The class is documented above
-	// eslint-disable-next-line mediawiki/class-doc
 	const $storyViewerContainer = $( '<div>' ).addClass( storyViewerContainerClassName );
 
 	// update Story Viewer state when it existed
