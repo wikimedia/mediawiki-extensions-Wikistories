@@ -16,15 +16,13 @@ module.exports = {
 		purgedStories: {}
 	},
 	getters: {
-		currentStory: ( state ) => {
-			return state.stories.find( story => {
-				return story.storyId === state.storyId;
-			} ) || {};
-		},
+		currentStory: ( state ) => state.stories.find(
+			( story ) => story.storyId === state.storyId
+		) || {},
 		story: ( state ) => {
 			const stories = state.stories;
 			const storyId = state.storyId;
-			const currentStory = stories.find( story => story.storyId === storyId );
+			const currentStory = stories.find( ( story ) => story.storyId === storyId );
 			if ( currentStory ) {
 				const coverFrame = [ {
 					id: 0,
@@ -40,24 +38,14 @@ module.exports = {
 
 			return [];
 		},
-		isFirstFrame: ( state ) => {
-			return state.frameId === 0;
-		},
-		isLastFrame: ( state, getters ) => {
-			return state.frameId === getters.story.length - 1;
-		},
-		isFramePlaying: ( state, getters ) => ( n ) => {
-			return state.frameId === n - 1 && !getters.isStoryEnd;
-		},
-		isFrameDonePlaying: ( state, getters ) => ( n ) => {
-			return state.frameId > n - 1 || getters.isStoryEnd;
-		},
-		isFrameViewed: ( state ) => ( n ) => {
-			return n <= state.frameId;
-		},
-		isStoryEnd: ( state ) => {
-			return state.isStoryEnd;
-		},
+		isFirstFrame: ( state ) => state.frameId === 0,
+		isLastFrame: ( state, getters ) => state.frameId === getters.story.length - 1,
+		isFramePlaying: ( state, getters ) => ( n ) => state.frameId === n - 1 &&
+			!getters.isStoryEnd,
+		isFrameDonePlaying: ( state, getters ) => ( n ) => state.frameId > n - 1 ||
+			getters.isStoryEnd,
+		isFrameViewed: ( state ) => ( n ) => n <= state.frameId,
+		isStoryEnd: ( state ) => state.isStoryEnd,
 		currentFrame: ( state, getters ) => {
 			if ( getters.isStoryEnd && getters.nextStories.length ) {
 				return {
@@ -70,33 +58,24 @@ module.exports = {
 				return {};
 			}
 		},
-		imgAttribution: ( state, getters ) => {
-			return getters.currentFrame.attribution || {};
-		},
-		currentStoryTitle: ( state, getters ) => {
-			return getters.currentStory.storyTitle;
-		},
+		imgAttribution: ( state, getters ) => getters.currentFrame.attribution || {},
+		currentStoryTitle: ( state, getters ) => getters.currentStory.storyTitle,
 		editUrl: ( state, getters ) => {
 			// Correct frameId to 0 for the cover frame AND the first frame of content
 			const frameId = Math.max( state.frameId - 1, 0 );
 			return getters.currentStory.editUrl + '?frameid=' + frameId;
 		},
-		talkUrl: ( state, getters ) => {
-			return getters.currentStory.talkUrl;
-		},
-		shareUrl: ( state, getters ) => {
-			return getters.currentStory.shareUrl;
-		},
-		isCurrentImageLoaded: ( state, getters ) => {
-			return state.loadedImages.indexOf( getters.currentFrame.url ) !== -1;
-		},
+		talkUrl: ( state, getters ) => getters.currentStory.talkUrl,
+		shareUrl: ( state, getters ) => getters.currentStory.shareUrl,
+		isCurrentImageLoaded: ( state, getters ) => state.loadedImages
+			.indexOf( getters.currentFrame.url ) !== -1,
 		textsizes: ( state ) => state.textsizes,
 		textsize: ( state ) => state.textsize,
 		nextStories: ( state ) => {
 			const stories = state.stories;
 			const storyId = state.storyId;
 			const currentStoriesIndex = stories.findIndex(
-				story => story.storyId === storyId
+				( story ) => story.storyId === storyId
 			);
 
 			// get 3 random stories
@@ -200,7 +179,7 @@ module.exports = {
 			const namespace = mw.config.get( 'wgFormattedNamespaces' )[ storyNamespaceId ];
 			api.post( {
 				action: 'purge',
-				titles: `${namespace}:${context.getters.currentStoryTitle}`,
+				titles: `${ namespace }:${ context.getters.currentStoryTitle }`,
 				format: 'json'
 			} );
 

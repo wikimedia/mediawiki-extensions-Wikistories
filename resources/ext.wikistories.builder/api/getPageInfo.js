@@ -6,7 +6,7 @@
 const getPageInfo = function ( title ) {
 	const api = new mw.Api();
 	return api.get( { action: 'query', prop: 'info', titles: title } )
-		.then( response => {
+		.then( ( response ) => {
 			if ( !response.query || !response.query.pages ) {
 				return null;
 			}

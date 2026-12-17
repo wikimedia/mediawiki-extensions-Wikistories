@@ -35,7 +35,7 @@ describe( 'splitSentences', function () {
 		}
 	];
 
-	tests.forEach( test => {
+	tests.forEach( ( test ) => {
 		it( test.name, () => {
 			const element = document.createElement( 'span' );
 			element.appendChild( document.createTextNode( test.text ) );

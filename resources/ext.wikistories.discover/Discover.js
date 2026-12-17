@@ -6,21 +6,21 @@ const generateItem = function ( link, thumbnail, thumbnailText, title, cta = fal
 		// The following classes are used here:
 		// * ext-wikistories-discover-item-cta-btn
 		// * ext-wikistories-discover-item-btn
-		.addClass( `${className}-btn` )
+		.addClass( `${ className }-btn` )
 		.text( thumbnailText );
 
 	const $title = $( '<p>' )
 		// The following classes are used here:
 		// * ext-wikistories-discover-item-cta-text-title
 		// * ext-wikistories-discover-item-text-title
-		.addClass( `${className}-text-title` )
+		.addClass( `${ className }-text-title` )
 		.text( title );
 
 	const $text = $( '<div>' )
 		// The following classes are used here:
 		// * ext-wikistories-discover-item-cta-text
 		// * ext-wikistories-discover-item-text
-		.addClass( `${className}-text` );
+		.addClass( `${ className }-text` );
 
 	if ( !cta ) {
 		$text.append( $title );
@@ -87,11 +87,13 @@ const getDiscoverSection = function () {
 };
 
 const addStoriesToDiscoverSection = function ( $discover, stories ) {
-	const validStories = stories.filter( s => s.frames.some( f => f.fileNotFound === false ) );
+	const validStories = stories.filter(
+		( s ) => s.frames.some( ( f ) => f.fileNotFound === false )
+	);
 	if ( validStories.length > 0 ) {
 		const $stories = $( '<div>' ).addClass( 'ext-wikistories-discover-stories' );
 		$discover.append( $stories );
-		validStories.forEach( story => {
+		validStories.forEach( ( story ) => {
 			const link = '#/story/' + story.storyId;
 			$stories.append( generateItem( link, story.thumbnail, '', story.storyTitle ) );
 		} );

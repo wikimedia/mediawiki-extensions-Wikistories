@@ -16,7 +16,7 @@ getStories( articleTitle ).then( function ( stories ) {
 			storyId = parseInt( storyId );
 		}
 
-		if ( storyId && stories.find( story => story.storyId === storyId ) ) {
+		if ( storyId && stories.find( ( story ) => story.storyId === storyId ) ) {
 			loadingViewer.then( function () {
 				const initStoryViewer = require( 'ext.wikistories.viewer' );
 				initStoryViewer( stories, storyId, true, true );

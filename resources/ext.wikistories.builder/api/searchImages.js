@@ -47,9 +47,7 @@ const getCommonsImages = ( lang, queryString ) => {
 		if ( data.query.searchinfo.totalhits === 0 ) {
 			return [];
 		}
-		return Object.keys( data.query.pages ).map( pageId => {
-			return data.query.pages[ pageId ];
-		} );
+		return Object.keys( data.query.pages ).map( ( pageId ) => data.query.pages[ pageId ] );
 	} ).catch( function () {
 		return [];
 	} );
@@ -88,7 +86,7 @@ const getImageExtMetadata = function ( titles, lang ) {
 
 	requests.push( mwForeign );
 
-	return mwForeign.get( params ).then( response => {
+	return mwForeign.get( params ).then( ( response ) => {
 		if ( !response.query || !response.query.pages ) {
 			return [];
 		}
@@ -107,7 +105,7 @@ const getImageExtMetadata = function ( titles, lang ) {
 
 			previousValue[ title ] = {
 				author: artist ? strip( artist.value ) : '',
-				license: licenses.filter( license => licString.indexOf( license ) !== -1 )
+				license: licenses.filter( ( license ) => licString.indexOf( license ) !== -1 )
 			};
 
 			return previousValue;
@@ -135,27 +133,25 @@ const getArticleImages = ( lang, queryString ) => {
 	requests.push( mwForeignRest );
 
 	return mwForeignRest.get( mediaList ).then( function ( articleImages ) {
-		const images = articleImages.items && articleImages.items.filter( i => {
-			return i.type === 'image' &&
+		const images = articleImages.items && articleImages.items.filter( ( i ) => i.type === 'image' &&
 				i.srcset &&
 				// keep only images hosted on Commons
-				i.srcset[ 0 ].src.startsWith( '//upload.wikimedia.org/wikipedia/commons/' );
-		} );
+				i.srcset[ 0 ].src.startsWith( '//upload.wikimedia.org/wikipedia/commons/' ) );
 
 		if ( !images ) {
 			return [];
 		}
 
 		const fileUrlMap = {};
-		images.forEach( i => {
+		images.forEach( ( i ) => {
 			safeAssignString( fileUrlMap, i.title, i.srcset[ 0 ].src );
 		} );
 
-		return getImageInfo( images.map( i => i.title ) ).then( data => {
+		return getImageInfo( images.map( ( i ) => i.title ) ).then( ( data ) => {
 			if ( !data.query || !data.query.pages ) {
 				return [];
 			}
-			return Object.keys( data.query.pages ).filter( pageId => {
+			return Object.keys( data.query.pages ).filter( ( pageId ) => {
 				const page = data.query.pages[ pageId ];
 				if ( !page.imageinfo ) {
 					return false;
@@ -166,7 +162,7 @@ const getArticleImages = ( lang, queryString ) => {
 				return ( type === 'BITMAP' || type === 'DRAWING' ) &&
 					imageinfo.width >= 640 &&
 					imageinfo.height >= 640;
-			} ).map( pageId => {
+			} ).map( ( pageId ) => {
 				const page = data.query.pages[ pageId ];
 				page.imageinfo[ 0 ].responsiveUrls = { 1: fileUrlMap[ page.title ] };
 				return page;

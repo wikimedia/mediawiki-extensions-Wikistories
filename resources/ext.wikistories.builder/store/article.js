@@ -46,7 +46,7 @@ const transforms = {
 		const translation = require( '../sectionTitle.json' ).See_also[ lang ];
 
 		if ( translation ) {
-			const seeAlsoH2 = doc.querySelector( `#${translation}` );
+			const seeAlsoH2 = doc.querySelector( `#${ translation }` );
 			if ( seeAlsoH2 ) {
 				seeAlsoH2.closest( 'section' ).remove();
 			}

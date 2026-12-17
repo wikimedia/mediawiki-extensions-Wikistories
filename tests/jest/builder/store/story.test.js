@@ -1,6 +1,4 @@
-jest.mock( 'data.json', () => {
-	return {};
-}, { virtual: true } );
+jest.mock( 'data.json', () => ( {} ), { virtual: true } );
 
 const storyModule = require( '../../../../resources/ext.wikistories.builder/store/story.js' );
 

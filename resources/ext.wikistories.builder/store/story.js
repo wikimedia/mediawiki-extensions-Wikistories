@@ -90,8 +90,8 @@ module.exports = {
 		},
 		setFrameImageAttribution: ( state, data ) => {
 			state.frames
-				.filter( frame => frame.title === data.title )
-				.forEach( frame => {
+				.filter( ( frame ) => frame.title === data.title )
+				.forEach( ( frame ) => {
 					frame.attribution = data.attribution;
 				} );
 		},
@@ -118,8 +118,8 @@ module.exports = {
 		addFrames: ( context, frames ) => {
 			context.commit( 'addFrames', frames );
 
-			getImageExtMetadata( frames.map( f => f.title ), lang ).then( response => {
-				frames.forEach( frame => {
+			getImageExtMetadata( frames.map( ( f ) => f.title ), lang ).then( ( response ) => {
+				frames.forEach( ( frame ) => {
 					const attribution = response[ frame.title ];
 					attribution.url = frame.attribution.url;
 
@@ -154,7 +154,7 @@ module.exports = {
 			const url = data.attribution.url;
 			context.commit( 'setFrame', data );
 
-			getImageExtMetadata( data.title, lang ).then( response => {
+			getImageExtMetadata( data.title, lang ).then( ( response ) => {
 				const author = response[ data.title ].author;
 				const license = response[ data.title ].license;
 
@@ -256,15 +256,13 @@ module.exports = {
 		watchlistExpiryOptions: ( state ) => state.watchlistExpiryOptions,
 		watchDefault: ( state ) => state.watchDefault,
 		title: ( state ) => state.storyTitle,
-		thumbnails: ( state ) => {
-			return state.frames.map( ( f, index ) => {
-				const newFrame = Object.assign( {}, f );
-				if ( index === state.currentFrameIndex ) {
-					newFrame.selected = true;
-				}
-				return newFrame;
-			} );
-		},
+		thumbnails: ( state ) => state.frames.map( ( f, index ) => {
+			const newFrame = Object.assign( {}, f );
+			if ( index === state.currentFrameIndex ) {
+				newFrame.selected = true;
+			}
+			return newFrame;
+		} ),
 		frameCount: ( state ) => state.frames.length,
 		currentFrame: ( state ) => {
 			const f = state.frames[ state.currentFrameIndex ] || {};
@@ -280,43 +278,37 @@ module.exports = {
 				filename: f.filename
 			};
 		},
-		missingFrames: ( state ) => {
-			return state.frames.length < MIN_FRAMES ?
-				MIN_FRAMES - state.frames.length : 0;
-		},
-		maxFrames: ( state ) => {
-			return state.frames.length === MAX_FRAMES;
-		},
-		framesWithoutText: ( state ) => state.frames.filter( f => !f.text ).length,
+		missingFrames: ( state ) => state.frames.length < MIN_FRAMES ?
+			MIN_FRAMES - state.frames.length : 0,
+		maxFrames: ( state ) => state.frames.length === MAX_FRAMES,
+		framesWithoutText: ( state ) => state.frames.filter( ( f ) => !f.text ).length,
 		frames: ( state ) => state.frames,
 		fromArticle: ( state ) => state.fromArticle,
-		storyForSave: ( state ) => {
-			return {
-				articleId: state.articleId,
-				frames: state.frames.map( ( f ) => {
-					const frame = {
-						image: {
-							filename: f.filename
-						},
-						text: {
-							value: f.text
-						}
+		storyForSave: ( state ) => ( {
+			articleId: state.articleId,
+			frames: state.frames.map( ( f ) => {
+				const frame = {
+					image: {
+						filename: f.filename
+					},
+					text: {
+						value: f.text
+					}
+				};
+
+				if ( f.focalRect ) {
+					frame.image.focalRect = f.focalRect;
+				}
+
+				if ( f.textFromArticle ) {
+					frame.text.fromArticle = {
+						articleTitle: state.fromArticle,
+						originalText: f.textFromArticle
 					};
-
-					if ( f.focalRect ) {
-						frame.image.focalRect = f.focalRect;
-					}
-
-					if ( f.textFromArticle ) {
-						frame.text.fromArticle = {
-							articleTitle: state.fromArticle,
-							originalText: f.textFromArticle
-						};
-					}
-					return frame;
-				} )
-			};
-		},
+				}
+				return frame;
+			} )
+		} ),
 		editingText: ( state ) => state.editingText,
 		storyUrl: ( state ) => {
 			const titleObj = mw.Title.newFromText( state.fromArticle + '#/story/' + state.storyPageId );
