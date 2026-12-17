@@ -60,7 +60,7 @@ module.exports = {
 
 			// @todo prop is mutated here
 			/* eslint-disable vue/no-mutating-props */
-			if ( this.selected.indexOf( id ) !== -1 ) {
+			if ( this.selected.includes( id ) ) {
 				this.selected.splice( this.selected.indexOf( id ), 1 );
 			} else if ( this.maxFramesSelected && this.mode === 'many' ) {
 				this.$emit( 'max-selected' );

@@ -35,14 +35,12 @@ describe( 'splitSentences', () => {
 		}
 	];
 
-	tests.forEach( ( test ) => {
-		it( test.name, () => {
-			const element = document.createElement( 'span' );
-			element.appendChild( document.createTextNode( test.text ) );
-			const expected = test.expected;
+	it.each( tests )( '$name', ( test ) => {
+		const element = document.createElement( 'span' );
+		element.appendChild( document.createTextNode( test.text ) );
+		const expected = test.expected;
 
-			expect( splitSentences( document.createNodeIterator( element ).root, 'classname' ) ).toEqual( expected );
-		} );
+		expect( splitSentences( document.createNodeIterator( element ).root, 'classname' ) ).toEqual( expected );
 	} );
 
 } );

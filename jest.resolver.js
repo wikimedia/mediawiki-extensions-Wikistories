@@ -1,3 +1,5 @@
+'use strict';
+
 module.exports = function ( path, options ) {
 	switch ( path ) {
 		case './vue-router.common.js':

@@ -1,6 +1,7 @@
 {
-	"plugins": [ "jest" ],
-	"env": {
-		"jest/globals": true
-	}
+	"root": true,
+	"extends": [
+		"../../resources/.eslintrc.json",
+		"wikimedia/jest"
+	]
 }

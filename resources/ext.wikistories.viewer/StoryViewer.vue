@@ -312,7 +312,7 @@ module.exports = {
 			if (
 				pressTargetClassName === 'ext-wikistories-viewer-container-content' ||
 				pressTargetClassName === 'ext-wikistories-viewer-container-cover-overlay' ||
-				pressTargetClassName.indexOf( 'ext-wikistories-viewer-container-content-story-' ) !== -1 || // cover, text
+				pressTargetClassName.includes( 'ext-wikistories-viewer-container-content-story-' ) || // cover, text
 				pressTargetClassName === 'ext-wikistories-image' ||
 				pressTargetClassName === 'ext-wikistories-image-container'
 			) {

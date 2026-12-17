@@ -48,9 +48,7 @@ const getCommonsImages = ( lang, queryString ) => {
 			return [];
 		}
 		return Object.keys( data.query.pages ).map( ( pageId ) => data.query.pages[ pageId ] );
-	} ).catch( () => {
-		return [];
-	} );
+	} ).catch( () => [] );
 };
 
 /**
@@ -168,9 +166,7 @@ const getArticleImages = ( lang, queryString ) => {
 				return page;
 			} );
 		} );
-	} ).catch( () => {
-		return [];
-	} );
+	} ).catch( () => [] );
 };
 
 /**

@@ -42,7 +42,7 @@ module.exports = {
 	computed: {
 		style: function () {
 			return {
-				textAlign: [ 'left', 'center' ].indexOf( this.align ) !== -1 ? this.align : 'center'
+				textAlign: [ 'left', 'center' ].includes( this.align ) ? this.align : 'center'
 			};
 		}
 	}

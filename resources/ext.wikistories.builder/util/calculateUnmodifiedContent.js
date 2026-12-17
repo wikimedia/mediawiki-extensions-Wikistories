@@ -43,9 +43,7 @@ const calculateUnmodifiedContent = function ( originalString, targetString ) {
 	}
 
 	// Find the intersection(tokens that did not change) two token sets
-	const unmodifiedTokens = bigSet.filter( ( token ) => {
-		return smallSet.includes( token );
-	} );
+	const unmodifiedTokens = bigSet.filter( ( token ) => smallSet.includes( token ) );
 
 	// If originalString has 10 tokens and we see that 2 tokens
 	// are different or not present in targetString, we are saying
