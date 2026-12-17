@@ -105,7 +105,7 @@ const getImageExtMetadata = function ( titles, lang ) {
 
 			previousValue[ title ] = {
 				author: artist ? strip( artist.value ) : '',
-				license: licenses.filter( ( license ) => licString.indexOf( license ) !== -1 )
+				license: licenses.filter( ( license ) => licString.includes( license ) )
 			};
 
 			return previousValue;

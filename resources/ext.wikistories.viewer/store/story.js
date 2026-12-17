@@ -68,7 +68,7 @@ module.exports = {
 		talkUrl: ( state, getters ) => getters.currentStory.talkUrl,
 		shareUrl: ( state, getters ) => getters.currentStory.shareUrl,
 		isCurrentImageLoaded: ( state, getters ) => state.loadedImages
-			.indexOf( getters.currentFrame.url ) !== -1,
+			.includes( getters.currentFrame.url ),
 		textsizes: ( state ) => state.textsizes,
 		textsize: ( state ) => state.textsize,
 		nextStories: ( state ) => {
@@ -100,7 +100,7 @@ module.exports = {
 			state.isStoryEnd = isStoryEnd;
 		},
 		setImageIsLoaded: ( state, imageUrl ) => {
-			if ( state.loadedImages.indexOf( imageUrl ) === -1 ) {
+			if ( !state.loadedImages.includes( imageUrl ) ) {
 				state.loadedImages.push( imageUrl );
 			}
 		},
@@ -169,7 +169,7 @@ module.exports = {
 
 			// don't purge when the story has no image tracking categories
 			if ( context.getters.currentStory.trackingCategories
-				.indexOf( 'wikistories-no-image-category' ) !== -1
+				.includes( 'wikistories-no-image-category' )
 			) {
 				return;
 			}

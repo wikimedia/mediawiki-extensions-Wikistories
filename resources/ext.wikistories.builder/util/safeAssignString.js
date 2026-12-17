@@ -32,7 +32,7 @@ const safeAssignString = ( obj, prop, value ) => {
 		'constructor'
 	];
 	prop = prop.trim().toLowerCase();
-	if ( illegalProps.indexOf( prop ) !== -1 ) {
+	if ( illegalProps.includes( prop ) ) {
 		reject( 'prop', 'illegal value' );
 	}
 
