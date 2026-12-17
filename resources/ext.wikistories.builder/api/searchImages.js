@@ -43,12 +43,12 @@ const getCommonsImages = ( lang, queryString ) => {
 
 	requests.push( mwForeign );
 
-	return mwForeign.get( params ).then( function ( data ) {
+	return mwForeign.get( params ).then( ( data ) => {
 		if ( data.query.searchinfo.totalhits === 0 ) {
 			return [];
 		}
 		return Object.keys( data.query.pages ).map( ( pageId ) => data.query.pages[ pageId ] );
-	} ).catch( function () {
+	} ).catch( () => {
 		return [];
 	} );
 };
@@ -132,7 +132,7 @@ const getArticleImages = ( lang, queryString ) => {
 
 	requests.push( mwForeignRest );
 
-	return mwForeignRest.get( mediaList ).then( function ( articleImages ) {
+	return mwForeignRest.get( mediaList ).then( ( articleImages ) => {
 		const images = articleImages.items && articleImages.items.filter( ( i ) => i.type === 'image' &&
 				i.srcset &&
 				// keep only images hosted on Commons
@@ -168,7 +168,7 @@ const getArticleImages = ( lang, queryString ) => {
 				return page;
 			} );
 		} );
-	} ).catch( function () {
+	} ).catch( () => {
 		return [];
 	} );
 };
@@ -190,7 +190,7 @@ const searchAllImages = ( queryString ) => {
 	return $.when(
 		getArticleImages( lang, queryString ),
 		getCommonsImages( lang, queryString )
-	).then( function ( article, commons ) {
+	).then( ( article, commons ) => {
 		let id = 0;
 		return article.concat( commons )
 			.map( ( page ) => {

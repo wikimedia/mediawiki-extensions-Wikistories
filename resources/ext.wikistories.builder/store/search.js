@@ -3,7 +3,7 @@ const searchImages = searchTools.searchImages;
 const abortSearch = searchTools.abortSearch;
 
 const MAX_FRAMES = mw.config.get( 'wgWikistoriesMaxFrames' );
-const debouncedSearch = mw.util.debounce( function ( context, queryString ) {
+const debouncedSearch = mw.util.debounce( ( context, queryString ) => {
 	context.commit( 'setLoading', true );
 	searchImages( queryString ).then( ( images ) => {
 		context.commit( 'setResults', images );

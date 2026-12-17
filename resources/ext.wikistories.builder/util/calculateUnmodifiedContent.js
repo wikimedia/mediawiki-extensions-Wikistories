@@ -43,7 +43,7 @@ const calculateUnmodifiedContent = function ( originalString, targetString ) {
 	}
 
 	// Find the intersection(tokens that did not change) two token sets
-	const unmodifiedTokens = bigSet.filter( function ( token ) {
+	const unmodifiedTokens = bigSet.filter( ( token ) => {
 		return smallSet.indexOf( token ) >= 0;
 	} );
 

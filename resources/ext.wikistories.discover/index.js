@@ -8,7 +8,7 @@ const articleTitle = mw.config.get( 'wgPageName' );
 const $discover = getDiscoverSection().insertAfter( '.page-heading' );
 
 // add Story discover thumbnail and Story Viewer
-getStories( articleTitle ).then( function ( stories ) {
+getStories( articleTitle ).then( ( stories ) => {
 	const renderStoryViewer = function () {
 		const urlHashMatch = location.hash.match( /#\/story\/(\d+)/ );
 		let storyId = urlHashMatch && urlHashMatch[ 1 ];
@@ -17,7 +17,7 @@ getStories( articleTitle ).then( function ( stories ) {
 		}
 
 		if ( storyId && stories.find( ( story ) => story.storyId === storyId ) ) {
-			loadingViewer.then( function () {
+			loadingViewer.then( () => {
 				const initStoryViewer = require( 'ext.wikistories.viewer' );
 				initStoryViewer( stories, storyId, true, true );
 				document.body.classList.add( 'ext-wikistories-viewer-on' );

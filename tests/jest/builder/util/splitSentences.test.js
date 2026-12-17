@@ -1,6 +1,6 @@
 const splitSentences = require( '../../../../resources/ext.wikistories.builder/util/splitSentences.js' );
 
-describe( 'splitSentences', function () {
+describe( 'splitSentences', () => {
 
 	const tests = [
 		{

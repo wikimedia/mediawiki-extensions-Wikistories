@@ -26,7 +26,7 @@ const validateTitle = function ( userInput, mustExist ) {
 
 	// Server side format validation and uniqueness
 	return getPageInfo( titleObject.getPrefixedDb() )
-		.then( function ( pageInfo ) {
+		.then( ( pageInfo ) => {
 			const exists = !!pageInfo;
 			if ( exists !== mustExist ) {
 				return {

@@ -12,7 +12,7 @@ const saveStory = function ( title, summary, content, mode, watchlist, watchlist
 	const contentString = JSON.stringify( content );
 	const watchlistValue = watchlist ? 'watch' : 'unwatch';
 	if ( mode === 'edit' ) {
-		return api.edit( title, function () {
+		return api.edit( title, () => {
 			return {
 				text: contentString,
 				summary: summary,

@@ -1,6 +1,6 @@
 const convertUrlToMobile = require( '../../../../resources/ext.wikistories.builder/util/convertUrlToMobile.js' );
 
-describe( 'convertUrlToMobile', function () {
+describe( 'convertUrlToMobile', () => {
 
 	it( 'handles non-mobile url', () => {
 		const url = 'https://commons.wikimedia.org/w/index.php?curid=6412607';

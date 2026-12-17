@@ -99,10 +99,10 @@ module.exports = {
 			this.observerOptions || {} // additional options can be provided as props
 		);
 		this.$nextTick(
-			function () {
+			() => {
 				const intersectElement = this.defineObserverElement( this.observerElement );
 				this.observer.observe( intersectElement );
-			}.bind( this )
+			}
 		);
 	},
 

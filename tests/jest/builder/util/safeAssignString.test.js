@@ -1,6 +1,6 @@
 const safeAssignString = require( '../../../../resources/ext.wikistories.builder/util/safeAssignString.js' );
 
-describe( 'safeAssignString', function () {
+describe( 'safeAssignString', () => {
 	let obj;
 
 	beforeEach( () => {

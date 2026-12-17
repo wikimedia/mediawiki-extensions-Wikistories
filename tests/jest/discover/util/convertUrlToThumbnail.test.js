@@ -1,6 +1,6 @@
 const convertUrlToThumbnail = require( '../../../../resources/ext.wikistories.discover/util/convertUrlToThumbnail.js' );
 
-describe( 'convertUrlToThumbnail', function () {
+describe( 'convertUrlToThumbnail', () => {
 
 	it( 'convert pixels (jpg) to 52px', () => {
 		const url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/XX.jpg/1200px-XX.jpg';
