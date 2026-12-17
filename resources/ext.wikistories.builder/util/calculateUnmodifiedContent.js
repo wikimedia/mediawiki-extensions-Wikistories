@@ -32,9 +32,9 @@ const calculateUnmodifiedContent = function ( originalString, targetString ) {
 		return 1;
 	}
 
-	var tokens1, tokens2;
-	var bigSet = tokens1 = tokenise( originalString );
-	var smallSet = tokens2 = tokenise( targetString );
+	let tokens1, tokens2;
+	let bigSet = tokens1 = tokenise( originalString );
+	let smallSet = tokens2 = tokenise( targetString );
 
 	if ( tokens2.length > tokens1.length ) {
 		// Swap the sets
@@ -43,7 +43,7 @@ const calculateUnmodifiedContent = function ( originalString, targetString ) {
 	}
 
 	// Find the intersection(tokens that did not change) two token sets
-	var unmodifiedTokens = bigSet.filter( function ( token ) {
+	const unmodifiedTokens = bigSet.filter( function ( token ) {
 		return smallSet.indexOf( token ) >= 0;
 	} );
 

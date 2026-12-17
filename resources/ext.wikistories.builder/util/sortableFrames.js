@@ -30,8 +30,8 @@ const sortable = ( () => {
 		if ( event.touches.length > 1 ) {
 			return;
 		}
-		var simulatedType = ( event.type === 'touchstart' ) ? 'mousedown' : ( event.type === 'touchend' ) ? 'mouseup' : 'mousemove';
-		var simulatedEvent = new MouseEvent( simulatedType, {
+		const simulatedType = ( event.type === 'touchstart' ) ? 'mousedown' : ( event.type === 'touchend' ) ? 'mouseup' : 'mousemove';
+		const simulatedEvent = new MouseEvent( simulatedType, {
 			view: window,
 			bubbles: true,
 			cancelable: true,
@@ -42,7 +42,7 @@ const sortable = ( () => {
 			button: 0,
 			buttons: 1
 		} );
-		var eventTarget = ( event.type === 'touchmove' ) ? document.elementFromPoint( simulatedEvent.clientX, simulatedEvent.clientY ) || document.body : event.target;
+		const eventTarget = ( event.type === 'touchmove' ) ? document.elementFromPoint( simulatedEvent.clientX, simulatedEvent.clientY ) || document.body : event.target;
 		if ( status === 'mousemove' || status === 'mousedown' ) {
 			// prevent native scroll event
 			if ( event.cancelable ) {

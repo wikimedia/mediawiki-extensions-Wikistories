@@ -73,11 +73,11 @@ const splitSentences = function ( root, sentenceClass ) {
 	let output = '';
 	let buffer = '';
 	for ( let i = 0; i < root.childNodes.length; ++i ) {
-		let node = root.childNodes[ i ];
+		const node = root.childNodes[ i ];
 		if ( node.nodeType === Node.TEXT_NODE ) {
-			let textContent = node.textContent;
+			const textContent = node.textContent;
 
-			let boundaries = findAll( textContent, /[.!?]/g, findBoundary );
+			const boundaries = findAll( textContent, /[.!?]/g, findBoundary );
 
 			if ( boundaries.length ) {
 				let j;
