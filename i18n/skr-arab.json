@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"wikistories-rcfilters-hidewikistories-label": "وکی کہاݨیاں",
@@ -23,5 +24,8 @@
 	"wikistories-storyviewer-next-story-header": "ٻیا پڑھو",
 	"wikistories-storyviewer-next-story-viewtext": "ݙیکھو",
 	"wikistories-storyviewer-textsize": "عبارت سائز وٹاؤ",
+	"wikistories-invalid-category-name": "غلط ونکی ناں: $1",
+	"wikistories-no-image-category-desc": "کہانی دے فریماں وچوں ہک وچ تصویر کائنی",
+	"wikistories-outdated-text-category-desc": "ایں کہانی وچ ورتی کجھ عبارت ہݨ اصل مضمون وچ موجود کائنی",
 	"echo-category-title-wikistories-action": "وکی کہاݨیاں"
 }
