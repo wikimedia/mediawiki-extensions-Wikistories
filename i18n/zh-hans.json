@@ -11,7 +11,8 @@
 			"StarrySky",
 			"沈澄心",
 			"Shizhao",
-			"PacmanD"
+			"PacmanD",
+			"Libamidi"
 		]
 	},
 	"wikistories-extensionname": "维基故事",
@@ -24,6 +25,7 @@
 	"wikistories-beta-feature-message": "维基故事",
 	"wikistories-beta-feature-description": "一款工具，可让您从条目中选择图像并突出显示事实，从而创建简短、直观且可靠的维基百科知识库，方便快速阅读。启用后，它可执行以下操作：<br> - 发现条目背后的故事。<br> - 点击/轻触条目标题下方的 [+] 图标，即可创建新故事。",
 	"prefs-wikistories": "维基故事",
+	"wikistories-pref-showdiscovery-message": "在条目页面显示故事",
 	"wikistories-recentchangesflags-title": "维基历史编辑",
 	"wikistories-rcfilters-hidewikistories-label": "维基故事",
 	"rcshowhidewikistories-show": "显示",
@@ -55,6 +57,7 @@
 	"wikistories-confirmdialog-delete-title": "删除该页面？",
 	"wikistories-confirmdialog-delete-accept": "删除",
 	"wikistories-confirmdialog-discardstory-title": "放弃此维基故事？",
+	"wikistories-confirmdialog-discardedits-title": "放弃编辑？",
 	"wikistories-confirmdialog-discardstory-accept": "放弃",
 	"wikistories-storyviewer-textsize-title": "文本大小",
 	"wikistories-storyviewer-textsize-label-regular": "常规",
