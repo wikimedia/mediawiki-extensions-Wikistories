@@ -2,7 +2,7 @@
 
 namespace MediaWiki\Extension\Wikistories;
 
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Title\Title;
@@ -79,7 +79,7 @@ class PageLinksSearch {
 	 */
 	private function getPagelinksPageQuery(): SelectQueryBuilder {
 		return $this->connectionProvider
-			->getReplicaDatabase( PageLinksTable::VIRTUAL_DOMAIN )
+			->getReplicaDatabase( VirtualDomains::LINKS )
 			->newSelectQueryBuilder()
 			->queryInfo( $this->linksMigration->getQueryInfo( 'pagelinks' ) )
 			->join( 'page', null, 'pl_from=page_id' );
