@@ -4,7 +4,7 @@ namespace MediaWiki\Extension\Wikistories;
 
 use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use Wikimedia\Rdbms\IConnectionProvider;
